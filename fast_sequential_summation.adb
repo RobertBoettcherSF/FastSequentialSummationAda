@@ -43,16 +43,13 @@ package body Fast_Sequential_Summation is
             if Inserted then
                 Update_Node_Stats(Current);
             end if;
-        elsif Value > Current.Value then
+        else
+            -- Equal values go to the right, so every node holds exactly one element
+            -- and the in-order rank of a node stays Count(left subtree) + 1
             Insert_Recursive(Current.Right, Value, Inserted);
             if Inserted then
                 Update_Node_Stats(Current);
             end if;
-        else
-            -- Value already exists, update count and sum
-            Current.Count := Current.Count + 1;
-            Current.Sum := Current.Sum + Value;
-            Inserted := True;
         end if;
     end Insert_Recursive;
 
